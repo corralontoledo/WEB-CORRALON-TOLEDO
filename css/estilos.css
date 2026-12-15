@@ -5,7 +5,7 @@
     --acento: #f59e0b;
     --acento-hover: #d97706;
     --texto: #f8fafc;
-    --texto-suave: #94a3b8;
+    --texto-suave: #cbd5e1;
     --borde: #262e3a;
 }
 
@@ -17,16 +17,17 @@
 
 html,
 body {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
+    width: 100%;
     max-width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--fondo);
     color: var(--texto);
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 img,
@@ -37,6 +38,7 @@ table {
 }
 
 .contenedor {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
@@ -44,53 +46,55 @@ table {
 
 /* NAVBAR */
 .navbar {
-    background-color: rgba(11, 13, 16, 0.94);
-    border-bottom: 1px solid var(--borde);
-    padding: 14px 0;
     position: sticky;
     top: 0;
     z-index: 100;
+    background-color: rgba(11, 13, 16, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borde);
+    padding: 12px 0;
 }
 
 .nav-contenido {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     text-decoration: none;
     color: var(--texto);
+    min-width: 0;
 }
 
 .logo-img {
-    height: 58px;
+    height: 46px;
     width: auto;
     object-fit: contain;
+    flex-shrink: 0;
 }
 
 .logo-texto h1 {
-    font-size: 1.08rem;
+    font-size: clamp(0.85rem, 1.4vw, 1.08rem);
     font-weight: 900;
-    letter-spacing: 1.8px;
-    display: inline-block;
-    transform: scaleX(1.08);
-    transform-origin: left center;
+    letter-spacing: 0.6px;
+    line-height: 1.15;
 }
 
 .logo-texto span {
     display: block;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--texto-suave);
+    line-height: 1.2;
 }
 
 .menu {
     display: flex;
-    gap: 24px;
+    gap: 22px;
 }
 
 .menu a {
@@ -98,6 +102,7 @@ table {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.92rem;
+    transition: color 0.2s ease;
 }
 
 .menu a:hover,
@@ -108,53 +113,47 @@ table {
 .btn-nav {
     background-color: var(--acento);
     color: #0b0d10;
-    padding: 10px 16px;
+    padding: 9px 15px;
     border-radius: 6px;
     text-decoration: none;
     font-weight: 800;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
 }
 
 .btn-nav:hover {
     background-color: var(--acento-hover);
 }
 
-/* PORTADA DINÁMICA */
-.portada {
+/* PORTADA A PANTALLA COMPLETA */
+.hero-full {
     position: relative;
-    height: 520px;
-    overflow: hidden;
-    background-color: var(--superficie);
-}
-
-.slide {
-    position: absolute;
-    inset: 0;
-    background-position: center;
+    min-height: calc(100dvh - 71px);
+    width: 100%;
     background-size: cover;
+    background-position: center;
     display: flex;
     align-items: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.7s ease, visibility 0.7s ease;
+    padding: 36px 0;
 }
 
-.slide.activa {
-    opacity: 1;
-    visibility: visible;
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(11, 13, 16, 0.72) 0%,
+        rgba(11, 13, 16, 0.84) 100%
+    );
     z-index: 1;
 }
 
-.portada-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(11, 13, 16, 0.9) 0%, rgba(11, 13, 16, 0.45) 100%);
-}
-
-.portada-contenido {
+.hero-contenido {
     position: relative;
     z-index: 2;
-    max-width: 660px;
+    max-width: 720px;
 }
 
 .etiqueta {
@@ -168,32 +167,46 @@ table {
     letter-spacing: 1px;
 }
 
-.portada-contenido h2 {
-    font-size: 2.6rem;
+.hero-contenido h2 {
+    font-size: clamp(1.9rem, 5vw, 3.3rem);
     font-weight: 900;
+    line-height: 1.1;
     margin: 14px 0;
-    line-height: 1.15;
 }
 
-.portada-contenido p {
-    color: #cbd5e1;
-    font-size: 1.02rem;
-    margin-bottom: 26px;
+.hero-contenido p {
+    font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+    color: var(--texto-suave);
+    margin-bottom: 24px;
+    max-width: 580px;
 }
 
-.botones-portada {
+.botones-hero {
     display: flex;
+    flex-direction: column;
     gap: 12px;
-    flex-wrap: wrap;
+    width: 100%;
+    max-width: 420px;
+}
+
+.btn-primario,
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-align: center;
+    transition: all 0.2s ease;
 }
 
 .btn-primario {
     background-color: var(--acento);
     color: #0b0d10;
-    padding: 13px 24px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 800;
 }
 
 .btn-primario:hover {
@@ -201,259 +214,86 @@ table {
 }
 
 .btn-secundario {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(20, 24, 31, 0.82);
     color: var(--texto);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 12px 22px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-.slider-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 5;
-    background: rgba(11, 13, 16, 0.75);
-    color: var(--texto);
-    border: 1px solid var(--borde);
-    width: 40px;
-    height: 40px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.slider-btn.prev { left: 18px; }
-.slider-btn.next { right: 18px; }
-
-/* SECCIONES GENERALES */
-.seccion {
-    padding: 70px 0;
-}
-
-.titulo-seccion {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.titulo-seccion span {
+.btn-secundario:hover {
+    border-color: var(--acento);
     color: var(--acento);
-    font-size: 0.78rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
-.titulo-seccion h2 {
-    font-size: 2rem;
+/* ESTILOS BASE PARA PÁGINAS INTERNAS (materiales, cotizador, contacto) */
+.seccion-pagina {
+    padding: 36px 0 60px;
+    min-height: calc(100dvh - 71px);
+}
+
+.encabezado-seccion {
+    margin-bottom: 24px;
+}
+
+.encabezado-seccion h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
     font-weight: 900;
     margin-top: 6px;
 }
 
-.grid-tarjetas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-}
-
-.tarjeta {
-    background-color: var(--superficie);
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-    padding: 24px;
-    color: var(--texto);
-    text-decoration: none;
-    display: block;
-    transition: border-color 0.2s, transform 0.2s;
-}
-
-.tarjeta:hover {
-    border-color: var(--acento);
-    transform: translateY(-3px);
-}
-
-.tarjeta i {
-    font-size: 1.4rem;
-    color: var(--acento);
-    margin-bottom: 14px;
-    display: block;
-}
-
-.tarjeta h3 {
-    font-size: 1.15rem;
-    margin-bottom: 8px;
-}
-
-.tarjeta p {
+.encabezado-seccion p {
     color: var(--texto-suave);
-    font-size: 0.92rem;
+    margin-top: 6px;
 }
 
-/* FOOTER */
-.footer {
-    background-color: var(--superficie);
-    border-top: 1px solid var(--borde);
-    padding: 40px 0 20px;
-    margin-top: 40px;
+/* TABLET Y ESCRITORIO */
+@media (min-width: 769px) {
+    .botones-hero {
+        flex-direction: row;
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+
+    .btn-primario,
+    .btn-secundario {
+        width: auto;
+        padding: 13px 22px;
+    }
 }
 
-.footer-contenido {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 24px;
-    padding-bottom: 24px;
-}
-
-.footer p {
-    color: var(--texto-suave);
-    font-size: 0.9rem;
-    margin-bottom: 6px;
-}
-
-.footer i {
-    color: var(--acento);
-    margin-right: 6px;
-}
-
-.footer-pie {
-    text-align: center;
-    font-size: 0.8rem;
-    color: #64748b;
-    border-top: 1px solid var(--borde);
-    padding-top: 16px;
-}
-
-.btn-admin-discreto {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-left: 12px;
-    padding: 3px 9px;
-    font-size: 0.74rem;
-    color: var(--texto-suave);
-    background-color: var(--superficie-2);
-    border: 1px solid var(--borde);
-    border-radius: 4px;
-    text-decoration: none;
-    transition: all 0.2s;
-}
-
-.btn-admin-discreto:hover {
-    color: var(--acento);
-    border-color: var(--acento);
-}
-
+/* CELULAR */
 @media (max-width: 768px) {
     .contenedor {
-        padding: 0 14px;
-    }
-
-    .navbar {
-        padding: 10px 0;
-    }
-
-    .nav-contenido {
-        gap: 10px;
-    }
-
-    .logo {
-        gap: 8px;
-        min-width: 0;
-    }
-
-    .logo-img {
-        height: 36px;
-    }
-
-    .logo-texto h1 {
-        font-size: 0.78rem;
-        letter-spacing: 0.4px;
-        transform: none;
-        line-height: 1.15;
-    }
-
-    .logo-texto span {
-        font-size: 0.65rem;
-        line-height: 1.15;
+        padding: 0 16px;
     }
 
     .menu {
         display: none;
     }
 
+    .logo {
+        gap: 9px;
+    }
+
+    .logo-img {
+        height: 36px;
+    }
+
+    .logo-texto span {
+        font-size: 0.65rem;
+    }
+
     .btn-nav {
-        padding: 8px 11px;
-        font-size: 0.76rem;
-        white-space: nowrap;
-        flex-shrink: 0;
+        padding: 8px 12px;
+        font-size: 0.78rem;
     }
 
-    /* Banner más bajo, limpio y cómodo en celular */
-    .portada {
-        height: auto;
-        min-height: 300px;
+    .hero-full {
+        min-height: calc(100dvh - 61px);
+        align-items: flex-end;
+        padding: 28px 0 36px;
     }
 
-    .slide {
-        position: relative;
-        min-height: 300px;
-        padding: 28px 0;
-        display: none;
-    }
-
-    .slide.activa {
-        display: flex;
-    }
-
-    .portada-contenido {
-        max-width: 100%;
-        padding-right: 36px;
-        padding-left: 36px;
-    }
-
-    .portada-contenido h2 {
-        font-size: 1.45rem;
-        margin: 8px 0;
-        line-height: 1.2;
-    }
-
-    .portada-contenido p {
-        font-size: 0.88rem;
-        margin-bottom: 16px;
-        line-height: 1.45;
-    }
-
-    .btn-primario,
-    .btn-secundario {
-        padding: 10px 14px;
-        font-size: 0.84rem;
-    }
-
-    .slider-btn {
-        width: 30px;
-        height: 30px;
-        font-size: 0.75rem;
-    }
-
-    .slider-btn.prev {
-        left: 6px;
-    }
-
-    .slider-btn.next {
-        right: 6px;
-    }
-
-    .seccion {
-        padding: 40px 0;
-    }
-
-    .titulo-seccion h2 {
-        font-size: 1.45rem;
-    }
-
-    .grid-tarjetas {
-        grid-template-columns: 1fr;
+    .hero-contenido {
+        width: 100%;
     }
 }
